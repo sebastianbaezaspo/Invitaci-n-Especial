@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una pregunta especial ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .contenedor {
+            background: white;
+            padding: 45px 30px;
+            border-radius: 25px;
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #ff4081;
+            margin-bottom: 20px;
+            font-size: 30px;
+        }
+
+        .corazon {
+            font-size: 65px;
+            margin-bottom: 20px;
+            animation: latido 1s infinite;
+        }
+
+        p {
+            color: #555;
+            font-size: 18px;
+            margin-bottom: 35px;
+        }
+
+        button {
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #si {
+            background: #ff4081;
+            color: white;
+            margin-right: 15px;
+        }
+
+        #si:hover {
+            background: #e91e63;
+            transform: scale(1.1);
+        }
+
+        #no {
+            background: #777;
+            color: white;
+            position: fixed;
+        }
+
+        #mensaje {
+            display: none;
+            color: #ff4081;
+            font-size: 23px;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .flotante {
+            position: fixed;
+            bottom: -30px;
+            animation: subir 4s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes subir {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+        <div class="corazon">❤️</div>
+
+        <h1>¿Quieres salir conmigo?</h1>
+
+        <p>Tengo una pregunta muy importante para ti...</p>
+
+        <button id="si" onclick="aceptar()">¡SÍ! ❤️</button>
+        <button id="no">NO 💔</button>
+
+        <div id="mensaje">
+            ¡SABÍA QUE DIRÍAS QUE SÍ! 🥰❤️
+            <p>¡Tenemos una cita pendiente! 💕</p>
+        </div>
+    </div>
+
+    <script>
+        const botonNo = document.getElementById("no");
+
+        function moverBoton() {
+            const ancho = window.innerWidth - botonNo.offsetWidth;
+            const alto = window.innerHeight - botonNo.offsetHeight;
+
+            const nuevaX = Math.random() * ancho;
+            const nuevaY = Math.random() * alto;
+
+            botonNo.style.left = nuevaX + "px";
+            botonNo.style.top = nuevaY + "px";
+        }
+
+        // El botón escapa cuando intentan acercarse
+        botonNo.addEventListener("mouseenter", moverBoton);
+        botonNo.addEventListener("touchstart", function(e) {
+            e.preventDefault();
+            moverBoton();
+        });
+
+        function aceptar() {
+            document.getElementById("mensaje").style.display = "block";
+
+            botonNo.style.display = "none";
+            document.getElementById("si").style.display = "none";
+
+            document.querySelector("h1").innerText = "¡SABÍA QUE SÍ! ❤️";
+
+            document.querySelector("p").style.display = "none";
+
+            // Lluvia de corazones
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const corazon = document.createElement("div");
+                    corazon.className = "flotante";
+                    corazon.innerHTML = "❤️";
+                    corazon.style.left = Math.random() * 100 + "vw";
+                    corazon.style.fontSize = (20 + Math.random() * 30) + "px";
+
+                    document.body.appendChild(corazon);
+
+                    setTimeout(() => corazon.remove(), 4000);
+                }, i * 100);
+            }
+        }
+
+        // Posición inicial del botón NO
+        window.addEventListener("load", () => {
+            const si = document.getElementById("si");
+            const rect = si.getBoundingClientRect();
+
+            botonNo.style.left = (rect.right + 15) + "px";
+            botonNo.style.top = rect.top + "px";
+        });
+    </script>
+
+</body>
+</html>
